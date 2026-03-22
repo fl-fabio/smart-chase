@@ -3,21 +3,35 @@ import pygame
 pygame.init()
 
 screen = pygame.display.set_mode((800, 600))
-pygame.display.set_caption("Smart Chase - Step 4")
+import pygame
 
-player_x = 100
-player_y = 100
-player_size = 40
+pygame.init()
+
+screen = pygame.display.set_mode((800, 600))
+pygame.display.set_caption("Smart Chase - Step 6")
+
+clock = pygame.time.Clock()
+
+color = 0
+direction = 1
 
 running = True
 
 while running:
+    clock.tick(60)
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
-    screen.fill((30, 30, 30))
-    pygame.draw.rect(screen, (50, 150, 255), (player_x, player_y, player_size, player_size))
+    color += direction
+
+    if color >= 255:
+        direction = -1
+    if color <= 0:
+        direction = 1
+
+    screen.fill((color, 30, 30))
     pygame.display.flip()
 
 pygame.quit()
