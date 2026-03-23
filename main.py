@@ -22,6 +22,11 @@ enemy_speed = 2
 score = 0
 game_over = False
 
+def draw_text_centered(surface, text, font, color, y):
+    text_surface = font.render(text, True, color)
+    text_rect = text_surface.get_rect(center=(width // 2, y))
+    surface.blit(text_surface, text_rect)
+
 running = True
 
 while running:
@@ -72,18 +77,23 @@ while running:
         pygame.draw.rect(screen, (80, 255, 120), coin_rect)
         screen.blit(score_text, (20, 20))
     else:
-        game_over_text = big_font.render(
+        screen.fill((20, 20, 20))
+
+        draw_text_centered(
+            screen,
             "GAME OVER",
-            True,
-            (255, 80, 80)
-        )
-        score_text = font.render(
-            f"Final score: {score}", True, (255, 255, 255)
+            big_font,
+            (255, 80, 80),
+            height // 2 - 50
         )
 
-        screen.fill((20, 20, 20))
-        screen.blit(game_over_text, (250, 220))
-        screen.blit(score_text, (320, 300))
+        draw_text_centered(
+            screen,
+            f"Final score: {score}",
+            font,
+            (255, 255, 255),
+            height // 2 + 20
+        )
 
     pygame.display.flip()
 
