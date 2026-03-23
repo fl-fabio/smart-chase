@@ -6,15 +6,17 @@ width = 800
 height = 600
 
 screen = pygame.display.set_mode((width, height))
-pygame.display.set_caption("Smart Chase - Step 13")
+pygame.display.set_caption("Smart Chase - Step 15")
 
 clock = pygame.time.Clock()
+font = pygame.font.SysFont(None, 36)
 
 player_rect = pygame.Rect(100, 100, 40, 40)
 coin_rect = pygame.Rect(300, 200, 20, 20)
 player_speed = 5
 
-background_color = (30, 30, 30)
+score = 0
+coin_collected = False
 
 running = True
 
@@ -37,13 +39,21 @@ while running:
         player_rect.y += player_speed
 
     if player_rect.colliderect(coin_rect):
-        background_color = (0, 80, 0)
+        if not coin_collected:
+            score += 1
+            coin_collected = True
     else:
-        background_color = (30, 30, 30)
+        coin_collected = False
 
-    screen.fill(background_color)
+    score_text = font.render(
+        f"Score: {score}",
+        True, (255, 255, 255)
+    )
+
+    screen.fill((30, 30, 30))
     pygame.draw.rect(screen, (50, 150, 255), player_rect)
     pygame.draw.rect(screen, (80, 255, 120), coin_rect)
+    screen.blit(score_text, (20, 20))
     pygame.display.flip()
 
 pygame.quit()
