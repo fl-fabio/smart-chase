@@ -6,18 +6,15 @@ width = 800
 height = 600
 
 screen = pygame.display.set_mode((width, height))
-pygame.display.set_caption("Smart Chase")
+pygame.display.set_caption("Smart Chase - Step 13")
 
 clock = pygame.time.Clock()
 
-player_x = 100
-player_y = 100
-player_size = 40
+player_rect = pygame.Rect(100, 100, 40, 40)
+coin_rect = pygame.Rect(300, 200, 20, 20)
 player_speed = 5
 
-coin_x = 300
-coin_y = 200
-coin_size = 20
+background_color = (30, 30, 30)
 
 running = True
 
@@ -30,30 +27,23 @@ while running:
 
     keys = pygame.key.get_pressed()
 
-    if keys[pygame.K_LEFT]: player_x -= player_speed
-    if keys[pygame.K_RIGHT]: player_x += player_speed
-    if keys[pygame.K_UP]: player_y -= player_speed
-    if keys[pygame.K_DOWN]:player_y += player_speed
+    if keys[pygame.K_LEFT]:
+        player_rect.x -= player_speed
+    if keys[pygame.K_RIGHT]:
+        player_rect.x += player_speed
+    if keys[pygame.K_UP]:
+        player_rect.y -= player_speed
+    if keys[pygame.K_DOWN]:
+        player_rect.y += player_speed
 
-    if player_x < 0: player_x = 0
-    if player_x > width - player_size:
-        player_x = width - player_size
-    if player_y < 0: player_y = 0
-    if player_y > height - player_size:
-        player_y = height - player_size
+    if player_rect.colliderect(coin_rect):
+        background_color = (0, 80, 0)
+    else:
+        background_color = (30, 30, 30)
 
-    screen.fill((30, 30, 30))
-    pygame.draw.rect(
-        screen,
-        (50, 150, 255),
-        (player_x, player_y, player_size, player_size)
-    )
-    pygame.draw.rect(
-        screen,
-        (80, 255, 120),
-        (coin_x, coin_y, coin_size, coin_size)
-    )
-
+    screen.fill(background_color)
+    pygame.draw.rect(screen, (50, 150, 255), player_rect)
+    pygame.draw.rect(screen, (80, 255, 120), coin_rect)
     pygame.display.flip()
 
 pygame.quit()
